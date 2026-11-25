@@ -5,7 +5,7 @@
 [![Downloads of latest version (latest by SemVer)](https://img.shields.io/github/downloads/tolnai/hacs_cover_slider/latest/total?sort=semver)](https://github.com/tolnai/hacs_cover_slider/releases/latest)
 [![Current version](https://img.shields.io/github/v/release/tolnai/hacs_cover_slider)](https://github.com/tolnai/hacs_cover_slider/releases/latest)
 
-This is a custom card loaded via [HACS](https://hacs.xyz) into Home Assistant, which shows sliders for cover type entities. Sliders can go both vertically and horizontally.
+This is a custom card installed from the Home Assistant Marketplace (or HACS on older versions), which shows sliders for cover type entities. Sliders can go both vertically and horizontally.
 
 The card has a visual editor, but all configuration options are detailed below.
 
@@ -78,12 +78,26 @@ This card supports actions, which can be triggered by tapping on the cover names
 
 ## Installation
 
-Preferred method of installation is [Home Assistant Community Store](https://github.com/hacs/integration).
+Requires Home Assistant 2024.8 or newer.
 
-- Open HACS in Home Assistant, Click the "..." menu, Custom repositories
-- Cope the URL of this repo (<https://github.com/tolnai/hacs_cover_slider>) and press Add
-- Search for "cover slider", pick "Cover Slider card" from the list, press Download
+### Home Assistant 2026.11 and newer: Marketplace
+
+The card is in the default catalog, so you can find it by searching:
+
+- Go to Settings > Marketplace and search for "cover slider"
+- Open "Cover Slider card" and select Install
 - After reloading the page, the card will be available in the card picker
+
+If you can't find it: select **Add from link** in the upper-right corner, enter `tolnai/hacs_cover_slider` and pick type **Dashboards**.
+
+### Older Home Assistant versions: HACS
+
+The card is in the default [HACS](https://hacs.xyz) catalog, so adding a custom repository is not needed:
+
+- Open HACS in Home Assistant, search for "cover slider", pick "Cover Slider card" from the list, press Download
+- After reloading the page, the card will be available in the card picker
+
+If you can't find it, add it as a custom repository first: click the "..." menu, Custom repositories, Copy the URL of this repo (<https://github.com/tolnai/hacs_cover_slider>), pick type "Dashboard" and press Add.
 
 ## Examples
 

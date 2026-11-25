@@ -1,5 +1,6 @@
 {
   "name": "Cover Slider card",
   "render_readme": true,
-  "filename": "cover-slider.js"
+  "filename": "cover-slider.js",
+  "homeassistant": "2024.8.0"
 }
