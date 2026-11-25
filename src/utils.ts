@@ -46,3 +46,11 @@ export const estimateHeight = (config: CoverConfig): number => {
 // (HA replaces the object on every change, so reference comparison is enough) or the language changed.
 export const hassChanged = (oldHass: HomeAssistant, hass: HomeAssistant, entityIds: string[]): boolean =>
   entityIds.some((id) => oldHass.states[id] !== hass.states[id]) || oldHass.locale.language !== hass.locale.language;
+
+// Config for a card added from the card picker: the first few cover entities, so it shows something right away.
+export const stubConfig = (hass?: HomeAssistant, max = 3): CoverConfig => ({
+  entities: Object.keys(hass?.states ?? {})
+    .filter((id) => id.startsWith('cover.'))
+    .slice(0, max)
+    .map((entity) => ({ entity })),
+});

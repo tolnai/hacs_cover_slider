@@ -6,6 +6,7 @@ import {
   hassChanged,
   logicalPosition,
   physicalPosition,
+  stubConfig,
   supportsSetPosition,
 } from './utils';
 import type { CoverConfig, HomeAssistant } from './types';
@@ -92,5 +93,21 @@ describe('hassChanged', () => {
   });
   it('is true when the language changed', () => {
     expect(hassChanged(hass({ 'cover.a': a }), hass({ 'cover.a': a }, 'hu'), ['cover.a'])).toBe(true);
+  });
+});
+
+describe('stubConfig', () => {
+  const hass = (ids: string[]) =>
+    ({ states: Object.fromEntries(ids.map((id) => [id, cover('open')])) }) as unknown as HomeAssistant;
+
+  it('takes the first 3 cover entities', () => {
+    const ids = ['light.a', 'cover.a', 'cover.b', 'sensor.x', 'cover.c', 'cover.d'];
+    expect(stubConfig(hass(ids))).toEqual({
+      entities: [{ entity: 'cover.a' }, { entity: 'cover.b' }, { entity: 'cover.c' }],
+    });
+  });
+  it('is empty without cover entities or hass', () => {
+    expect(stubConfig(hass(['light.a']))).toEqual({ entities: [] });
+    expect(stubConfig()).toEqual({ entities: [] });
   });
 });

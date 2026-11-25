@@ -18,6 +18,7 @@ import {
   physicalPosition,
   sliderHeight,
   sliderWidth,
+  stubConfig,
   supportsSetPosition,
 } from './utils';
 import { DEV, CARD_TAG, EDITOR_TAG } from './const';
@@ -60,8 +61,8 @@ export class CoverSliderCard extends LitElement {
     return document.createElement(EDITOR_TAG);
   }
 
-  static getStubConfig() {
-    return { entities: [] };
+  static getStubConfig(hass?: HomeAssistant) {
+    return stubConfig(hass);
   }
 
   public setConfig(config?: CoverConfig) {
