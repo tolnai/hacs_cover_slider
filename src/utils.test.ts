@@ -1,7 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import type { HassEntity } from 'home-assistant-js-websocket';
-import { estimateHeight, hasAction, logicalPosition, physicalPosition, supportsSetPosition } from './utils';
-import type { CoverConfig } from './types';
+import {
+  estimateHeight,
+  hasAction,
+  hassChanged,
+  logicalPosition,
+  physicalPosition,
+  supportsSetPosition,
+} from './utils';
+import type { CoverConfig, HomeAssistant } from './types';
 
 const cover = (state: string, attributes: Record<string, unknown> = {}) =>
   ({ entity_id: 'cover.test', state, attributes }) as unknown as HassEntity;
@@ -62,5 +69,28 @@ describe('estimateHeight', () => {
   });
   it('falls back to defaults for too small sizes', () => {
     expect(estimateHeight({ entities, sliderHeight: 5 })).toBe(estimateHeight({ entities }));
+  });
+});
+
+describe('hassChanged', () => {
+  const a = cover('open');
+  const b = cover('closed');
+  const other = cover('open');
+  const hass = (states: Record<string, HassEntity>, language = 'en') =>
+    ({ states, locale: { language } }) as unknown as HomeAssistant;
+
+  it('is false when only unrelated entities changed', () => {
+    expect(
+      hassChanged(hass({ 'cover.a': a, 'cover.x': other }), hass({ 'cover.a': a, 'cover.x': b }), ['cover.a']),
+    ).toBe(false);
+  });
+  it('is true when a card entity state object changed', () => {
+    expect(hassChanged(hass({ 'cover.a': a }), hass({ 'cover.a': b }), ['cover.a'])).toBe(true);
+  });
+  it('is true when an entity appears', () => {
+    expect(hassChanged(hass({}), hass({ 'cover.a': a }), ['cover.a'])).toBe(true);
+  });
+  it('is true when the language changed', () => {
+    expect(hassChanged(hass({ 'cover.a': a }), hass({ 'cover.a': a }, 'hu'), ['cover.a'])).toBe(true);
   });
 });

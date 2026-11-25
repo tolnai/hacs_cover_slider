@@ -3,7 +3,7 @@
  * Github        : https://github.com/tolnai/hacs_cover_slider
  * Description   : Cover slider card
  */
-import { LitElement, html, nothing, type TemplateResult, type CSSResultGroup } from 'lit';
+import { LitElement, html, nothing, type TemplateResult, type CSSResultGroup, type PropertyValues } from 'lit';
 import { customElement, property, state } from 'lit/decorators.js';
 import type { HassEntity } from 'home-assistant-js-websocket';
 
@@ -13,6 +13,7 @@ import type { HomeAssistant, ActionHandlerEvent, CoverConfig, ElementConfig } fr
 import {
   estimateHeight,
   hasAction,
+  hassChanged,
   logicalPosition,
   physicalPosition,
   sliderHeight,
@@ -77,6 +78,23 @@ export class CoverSliderCard extends LitElement {
       }
     });
     this.config = config;
+  }
+
+  // Skip re-rendering on HA state changes of unrelated entities.
+  // requestUpdate() without arguments (slider drag) has empty changedProps, so it always renders.
+  protected shouldUpdate(changedProps: PropertyValues): boolean {
+    if (changedProps.size > 1 || !changedProps.has('hass')) {
+      return true;
+    }
+    const oldHass = changedProps.get('hass') as HomeAssistant | undefined;
+    if (!oldHass) {
+      return true;
+    }
+    return hassChanged(
+      oldHass,
+      this.hass,
+      this.config.entities.map((ent) => ent.entity),
+    );
   }
 
   public getCardSize() {

@@ -1,5 +1,5 @@
 import type { HassEntity } from 'home-assistant-js-websocket';
-import type { ActionConfig, CoverConfig, Layout } from './types';
+import type { ActionConfig, CoverConfig, HomeAssistant, Layout } from './types';
 
 // CoverEntityFeature.SET_POSITION
 const SUPPORT_SET_POSITION = 4;
@@ -41,3 +41,8 @@ export const estimateHeight = (config: CoverConfig): number => {
   const name = config.hideNames ? 0 : 2 * (config.titleSize || 14) + (config.showPercentage ? 14 : 0);
   return padding + name + buttons * 48 + sliderHeight(config);
 };
+
+// True when a hass update matters for the card: one of its entities' state objects changed
+// (HA replaces the object on every change, so reference comparison is enough) or the language changed.
+export const hassChanged = (oldHass: HomeAssistant, hass: HomeAssistant, entityIds: string[]): boolean =>
+  entityIds.some((id) => oldHass.states[id] !== hass.states[id]) || oldHass.locale.language !== hass.locale.language;

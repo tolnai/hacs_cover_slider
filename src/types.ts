@@ -5,6 +5,7 @@ import type { HassEntities } from 'home-assistant-js-websocket';
 
 export interface HomeAssistant {
   states: HassEntities;
+  locale: { language: string };
   callService(domain: string, service: string, serviceData?: Record<string, unknown>): Promise<unknown>;
 }
 
