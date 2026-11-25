@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased
+
+🚀 New features:
+
+- a card added from the card picker is prefilled with the first (up to 3) cover entities
+
+🪲 Fixes:
+
+- the development build is selected by the build itself, so a release can no longer ship as `custom:cover-slider-card-dev` by accident (as 0.6.0 did)
+
+🧹 Maintenance, refactor:
+
+- the card only re-renders when one of its own cover entities (or the language) changes, not on every Home Assistant state change
+
 ## v0.6.1 (2026-11-23)
 
 🪲 Fixes:
