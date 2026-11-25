@@ -10,6 +10,7 @@ export default {
     dir: 'dist',
     format: 'es',
     sourcemap: true,
+    intro: 'const __COVER_SLIDER_DEV__ = true;',
   },
   plugins: [
     nodeResolve(),

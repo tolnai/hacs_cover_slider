@@ -10,6 +10,8 @@ export default {
   output: {
     dir: 'dist',
     format: 'es',
+    // Release build: DEV off, so terser drops the -dev branches.
+    intro: 'const __COVER_SLIDER_DEV__ = false;',
   },
   plugins: [nodeResolve(), commonjs(), typescript(), json(), terser(), gzipPlugin()],
 };

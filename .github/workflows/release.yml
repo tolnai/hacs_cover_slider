@@ -46,13 +46,6 @@ jobs:
             exit 1
           fi
 
-      - name: Check this is not a DEV build
-        run: |
-          if ! grep -q "export const DEV = false;" src/const.ts; then
-            echo "::error::src/const.ts has DEV enabled; the card would register as cover-slider-card-dev"
-            exit 1
-          fi
-
       - name: Extract release notes from CHANGELOG.md
         run: |
           awk -v ver="$TAG" '
@@ -66,6 +59,13 @@ jobs:
           fi
 
       - run: yarn build
+
+      - name: Check this is not a DEV build
+        run: |
+          if grep -q -- "-dev" dist/cover-slider.js; then
+            echo "::error::dist/cover-slider.js is a DEV build; the card would register as cover-slider-card-dev"
+            exit 1
+          fi
 
       - name: Create GitHub release
         env:
