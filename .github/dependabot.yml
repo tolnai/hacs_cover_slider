@@ -1,0 +1,25 @@
+# Dependabot (decided 2026-12-12, see matrix repo readme "update checker"):
+# - security updates for every ecosystem (enabled in the repo settings), grouped into one PR;
+# - version updates only for the GitHub Actions workflows, monthly, one grouped PR;
+# - no auto-merge: merging is not deploying, the server is rebuilt by hand.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directories:
+      - "/"
+    schedule:
+      interval: "monthly"
+    groups:
+      github-actions:
+        patterns: ["*"]
+
+  - package-ecosystem: "npm"
+    directories:
+      - "/"
+    schedule:
+      interval: "monthly"
+    open-pull-requests-limit: 0   # no version updates; security updates are not limited by this
+    groups:
+      npm-security:
+        applies-to: security-updates
+        patterns: ["*"]
